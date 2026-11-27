@@ -1,0 +1,218 @@
+<!DOCTYPE html> 
+<html lang="es"> 
+    
+<!-- lang="es" indica que el idioma principal del contenido es el español -->
+
+<head> 
+    
+    <!-- en head se guardan metadatos, título y enlaces externos -->
+
+    <meta charset="UTF-8"> 
+    
+    <!-- Etiqueta <meta> de metadatos; charset="UTF-8" define la codificación de caracteres para mostrar bien tildes, "ñ" y símbolos -->
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- <meta> para pantallas adaptables: name="viewport" define el área visible; width=device-width iguala el ancho al dispositivo y initial-scale=1.0 fija el zoom inicial al 100% -->
+    
+    <title>VKStudio</title>
+    
+    <!-- título que aparece en la pestaña del navegador -->
+    
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    
+    <!-- Conecta la hoja de estilos: rel="stylesheet" indica hoja de estilo, type="text/css" el tipo de medio y href="css/style.css" su ruta dentro de la carpeta "css" -->
+
+</head> 
+
+<body> <!-- se usa Todo lo que se ve -->
+
+    <h1 id="titulo-principal">Bienvenido a VKStudio</h1> 
+    
+    <!-- id="titulo-principal" lo identifica de forma única para CSS y JavaScript -->
+
+    <section id="presentacion"> 
+        
+        <p> 
+            VKStudio es una nueva desarrolladora de videojuegos en crecimiento,
+            nuestro objetivo es crear mucho volumen de pequeños proyectos para demostrar
+            la capacidad y habilidades adquiridas. Así, brindar servicios de asesoramiento, desarrollo, o producción
+            de cualquier etapa del desarrollo de videojuegos.
+        </p>
+        <p> 
+            En nuestro porfolio actual tenemos 3 proyectos: "Tibu Chom-Chom, Viaje al Conurbano y GamerFisura".
+            Estos están desarrollados en (Scratch, RPG Maker y Unity).
+            Estos proyectos han sido desarrollados en equipo conformado por "Kevin Vaga, Maximiliano Zaracho, Ivan Tejeda"
+            como parte del estudio de la materia Fundamentos de la programación 1.
+            Nuestro Profesor Facundo Suárez y su Ayudante de cátedra Emiliano imparten esta materia.
+        </p> 
+    </section> 
+
+    <nav class="pestanas-nav" aria-label="Pestañas de proyectos"> 
+        
+        <!-- Barra de navegación con las 3 pestañas; class="pestanas-nav" da estilo y aria-label aporta accesibilidad -->
+        
+        <button type="button" class="tab-btn activa" data-tab="tibu">Tibu Chom-Chom</button> <!-- Botón de pestaña 1: type="button" evita envío de formulario, "activa" lo marca seleccionado al inicio y data-tab="tibu" vincula su panel -->
+        <button type="button" class="tab-btn" data-tab="conurbano">Viaje al Conurbano</button> <!-- Botón de pestaña 2 vinculado al panel con id="conurbano" -->
+        <button type="button" class="tab-btn" data-tab="gamerfisura">GamerFisura</button> <!-- Botón de pestaña 3 vinculado al panel con id="gamerfisura" -->
+    </nav> 
+
+    <main id="contenedor-proyectos"> <!-- Contenedor principal donde viven las 3 pestañas de proyectos -->
+
+        <article id="tibu" class="tab-contenido activa"> 
+            
+            <!-- Panel de Tibu Chom-Chom; "activa" hace que se muestre por defecto al abrir la página -->
+            
+            <h2 class="subtitulo-proyecto">Proyecto Tibu Chom-Chom</h2>
+
+            <div class="media-proyecto"> 
+                
+                <!-- Contenedor en cuadrícula para mostrar el juego interactivo y el video gameplay -->
+
+                <div class="tarjeta-media"> 
+                    
+                    <!-- Tarjeta izquierda: juego jugable incrustado desde Scratch -->
+                    
+                    <div class="video-contenedor"> 
+                        
+                        <!-- Caja responsiva que adapta el tamaño del juego al ancho disponible -->
+                        
+                        <iframe
+                            src="https://scratch.mit.edu/projects/1370344015/embed"
+                            title="Play Tibu Chom-Chom en Scratch"
+                            allowtransparency="true"
+                            scrolling="no"
+                            allowfullscreen>
+                        </iframe> 
+                        
+                        <!-- <iframe> oficial de Scratch: incrusta el juego para jugarlo directo en la página -->
+                    
+                    </div> 
+
+                    <p class="epigrafe-video">Play Tibu Chom-Chom — ¡Jugalo directo acá (hacé clic en la bandera verde)!</p> 
+                
+                </div> 
+
+                <div class="tarjeta-media"> <!-- Tarjeta derecha: video gameplay alojado en Google Drive -->
+                    <div class="video-contenedor"> <!-- Caja responsiva 16:9 para el reproductor de video -->
+                        <iframe
+                            src="https://drive.google.com/file/d/1l_jtDOXOclv5R_c4Q3X4wtRAaHX2E7o1/preview"
+                            title="Gameplay de Tibu Chom-Chom en Google Drive"
+                            allow="autoplay; fullscreen"
+                            allowfullscreen>
+                        </iframe> <!-- <iframe> de Google Drive: usa /preview para permitir reproducirlo incrustado (permisos configurados en Drive como Comentador) -->
+                    </div> <!-- Cierra el contenedor del video -->
+                    <p class="epigrafe-video">Video Gameplay (Google Drive)</p> <!-- Pie debajo del video -->
+                </div> <!-- Cierra la tarjeta del video -->
+
+            </div> <!-- Cierra el bloque multimedia de Tibu Chom-Chom -->
+
+            <p class="descripcion-proyecto"> <!-- Párrafo descriptivo de Tibu Chom-Chom con palabras clave en azul -->
+                Tibu Chom-Chom es un proyecto realizado en una semana hecho en Scratch, donde aprendimos a usar variables, condicionales, funciones y ciclos for.
+                Aprendimos sobre assets, escenas y cómo combinar todo eso junto. Una forma de abrir la mente a la lógica de programación.
+                Nuestro juego es un tiburón que se mueve en todas las direcciones y debe comer cangrejos para ganar la partida
+                al mismo tiempo que es perseguido por un pez globo que lo amenaza con tocarlo y descontarle tiempo, el cual es limitado. Al comer cada cangrejo no
+                solo aumenta el contador de cangrejos comidos, sino que se le añade unos segundos más al timer; después de cierta cantidad de cangrejos que el tiburón
+                come aparece un pez payaso que al comerlo aumenta su velocidad de movimientos, así también al comer cierto número de cangrejos aparece un segundo pez globo
+                y más adelante aumentan también su velocidad para mantener la dificultad y la tensión necesaria para que el juego se encuentre emocionante.
+                Podés probar
+                <a href="https://scratch.mit.edu/projects/1370344015" target="_blank" rel="noopener noreferrer" class="enlace-drive">Play Tibu Chom-Chom</a>, <!-- Enlace azul a la página del proyecto en Scratch; target="_blank" abre en nueva pestaña y rel="noopener noreferrer" protege la pestaña actual -->
+                descargar el archivo
+                <a href="https://drive.google.com/drive/folders/1ktfMyBERST1SxSQgvIGzR50y-C-Sk_oo?usp=sharing" target="_blank" rel="noopener noreferrer" class="enlace-drive">editable (.zip)</a>, <!-- Enlace azul a la carpeta de Drive con el .zip editable (permiso Comentador) -->
+                revisar el
+                <a href="https://drive.google.com/drive/folders/18wTIyERFTSvhpZkq2Ny8K9WEqkryzguG?usp=sharing" target="_blank" rel="noopener noreferrer" class="enlace-drive">diagrama de flujo</a> <!-- Enlace azul a la carpeta de Drive con el diagrama de flujo (permiso Comentador) -->
+                y consultar la
+                <a href="https://drive.google.com/drive/folders/1M8YPIV5ts-lr6Mg6G8rxyQ16v88hZ4db?usp=sharing" target="_blank" rel="noopener noreferrer" class="enlace-drive">documentación de desarrollo</a>. <!-- Enlace azul a la carpeta de Drive con la documentación (permiso Comentador) -->
+            </p> <!-- Cierra el párrafo descriptivo de Tibu Chom-Chom -->
+        </article> <!-- Cierra la pestaña 1 -->
+
+        <!-- ==================== PESTAÑA 2: VIAJE AL CONURBANO ==================== --> <!-- Separador visual para ubicar la segunda pestaña -->
+        <article id="conurbano" class="tab-contenido"> <!-- Panel de Viaje al Conurbano; id="conurbano" coincide con data-tab="conurbano" y empieza oculto sin la clase "activa" -->
+            <h2 class="subtitulo-proyecto">Viaje al Conurbano</h2> <!-- Subtítulo de nivel 2 del proyecto -->
+
+            <div class="media-proyecto"> <!-- Contenedor en cuadrícula para la imagen representativa y el video gameplay -->
+
+                <figure class="tarjeta-media"> <!-- Tarjeta izquierda: imagen representativa con su pie -->
+                    <img src="img/viaje-al-conurbano.jpg" alt="Captura representativa del juego Viaje al Conurbano" class="imagen-juego"> <!-- <img> muestra la captura del juego desde la carpeta "img" -->
+                    <figcaption>Imagen representativa de Viaje al Conurbano</figcaption> <!-- <figcaption> pie descriptivo debajo de la imagen -->
+                </figure> <!-- Cierra la tarjeta de imagen -->
+
+                <div class="tarjeta-media"> <!-- Tarjeta derecha: video gameplay alojado en Google Drive -->
+                    <div class="video-contenedor"> <!-- Caja responsiva 16:9 para el video -->
+                        <iframe
+                            src="https://drive.google.com/file/d/1h-bHk2_zNtA1JvkVGf8CyvDLkWgOXF8H/preview"
+                            title="Gameplay de Viaje al Conurbano en Google Drive"
+                            allow="autoplay; fullscreen"
+                            allowfullscreen>
+                        </iframe> <!-- <iframe> de Google Drive usando /preview para reproducción incrustada (permiso Comentador) -->
+                    </div> <!-- Cierra el contenedor del video -->
+                    <p class="epigrafe-video">Video Gameplay (Google Drive)</p> <!-- Pie debajo del video -->
+                </div> <!-- Cierra la tarjeta del video -->
+
+            </div> <!-- Cierra el bloque multimedia de Viaje al Conurbano -->
+
+            <p class="descripcion-proyecto"> <!-- Párrafo descriptivo de Viaje al Conurbano con palabras clave en azul -->
+                Viaje al Conurbano es un proyecto hecho con RPG Maker donde pudimos crear escenarios simples con diálogos, arte que contextualicen nuestra historia,
+                programamos personajes, eventos, objetos con interruptores, simulación de batalla y su respectiva condición de victoria o derrota.
+                Sencillo pero muy importante para ir adaptándose a las interfaces de los software de desarrollo.
+                Viaje al Conurbano es una experiencia corta, pero donde aprendimos a mejorar nuestra visión del desarrollo gracias a mejorar nuestra lógica con el diagrama
+                de flujo. También aprendimos a llevar un documento de desarrollo donde vemos paso a paso los desafíos y conocimientos adquiridos que vamos desarrollando
+                a través de cada proyecto.
+                Podés descargar desde Google Drive
+                <!-- FUTURO EJECUTABLE: cuando tengas el link del .exe en Drive, pegalo en href="..." y borrá las marcas de comentario de apertura y cierre
+                el <a href="https://drive.google.com/TU_ENLACE_EJECUTABLE_CONURBANO" target="_blank" rel="noopener noreferrer" class="enlace-drive">ejecutable</a>,
+                -->
+                el proyecto
+                <a href="https://drive.google.com/drive/folders/1hcsy68ZqwizEUTkvghErGYbIbwnwTFdL?usp=sharing" target="_blank" rel="noopener noreferrer" class="enlace-drive">editable (.zip)</a>, <!-- Enlace azul a la carpeta de Drive con el .zip editable (permiso Comentador) -->
+                revisar el
+                <a href="https://drive.google.com/drive/folders/1Zto2pY4Z6g4r83ZTd9rKDWMg6Na63FcA?usp=sharing" target="_blank" rel="noopener noreferrer" class="enlace-drive">diagrama de flujo</a> <!-- Enlace azul a la carpeta de Drive con el diagrama de flujo (permiso Comentador) -->
+                y consultar la
+                <a href="https://drive.google.com/drive/folders/1a29CyAhmIR0zdM2BD7zbOi5m06oTf2pO?usp=sharing" target="_blank" rel="noopener noreferrer" class="enlace-drive">documentación de desarrollo</a>. <!-- Enlace azul a la carpeta de Drive con la documentación (permiso Comentador) -->
+            </p> <!-- Cierra el párrafo descriptivo de Viaje al Conurbano -->
+        </article> <!-- Cierra la pestaña 2 -->
+
+        <!-- ==================== PESTAÑA 3: GAMERFISURA ==================== --> <!-- Separador visual para ubicar la tercera pestaña -->
+        <article id="gamerfisura" class="tab-contenido"> <!-- Panel de GamerFisura; id="gamerfisura" coincide con data-tab="gamerfisura" y empieza oculto sin la clase "activa" -->
+            <h2 class="subtitulo-proyecto">Proyecto GamerFisura</h2> <!-- Subtítulo de nivel 2 del proyecto -->
+
+            <div class="media-proyecto"> <!-- Contenedor en cuadrícula para la imagen representativa y el video gameplay -->
+
+                <figure class="tarjeta-media"> <!-- Tarjeta izquierda: imagen representativa con su pie -->
+                    <img src="img/gamerfisura.jpg" alt="Captura representativa del juego GamerFisura" class="imagen-juego"> <!-- <img> muestra la captura del juego desde la carpeta "img" -->
+                    <figcaption>Imagen representativa de GamerFisura</figcaption> <!-- <figcaption> pie descriptivo debajo de la imagen -->
+                </figure> <!-- Cierra la tarjeta de imagen -->
+
+                <div class="tarjeta-media"> <!-- Tarjeta derecha: video gameplay alojado en Google Drive -->
+                    <div class="video-contenedor"> <!-- Caja responsiva 16:9 para el video -->
+                        <iframe
+                            src="https://drive.google.com/file/d/1F0iPxwhOkSd3Gh_sq8MfWon4AxiQCw4s/preview"
+                            title="Gameplay de GamerFisura en Google Drive"
+                            allow="autoplay; fullscreen"
+                            allowfullscreen>
+                        </iframe> <!-- <iframe> de Google Drive usando /preview para reproducción incrustada -->
+                    </div> <!-- Cierra el contenedor del video -->
+                    <p class="epigrafe-video">Video Gameplay (Google Drive)</p> <!-- Pie debajo del video -->
+                </div> <!-- Cierra la tarjeta del video -->
+
+            </div> <!-- Cierra el bloque multimedia de GamerFisura -->
+
+            <p class="descripcion-proyecto"> <!-- Párrafo descriptivo de GamerFisura con palabras clave en azul -->
+                GamerFisura es un prototipo mini-demo en 3D creado en Unity. En este proyecto trabajamos directamente con el lenguaje de C# y la librería de Unity. En nuestra
+                experiencia fue un gran placer desarrollarlo, aprendimos mucho sobre la interfaz de Unity y cómo unir los scripts al motor de desarrollo, trabajar los escenarios,
+                la creación de objetos en 3D y sus respectivas colisiones. En GamerFisura tendrás que moverte por un mapa con pasillos que simulan ser calles en donde debés ir
+                juntando piezas de PC e ir descartando las que no te sirven hasta encontrar la combinación ganadora de 5 piezas para poder ganar la partida, esto mientras el
+                tiempo corre y si llega a su fin termina la partida. Un juego simple pero una gran experiencia.
+                Podés descargar desde Google Drive el
+                <a href="https://drive.google.com/drive/folders/1WFqNv-e693OQCZ2rLWpwrPgGTmhRT3c2?usp=sharing" target="_blank" rel="noopener noreferrer" class="enlace-drive">ejecutable</a>, <!-- Enlace azul a la carpeta de Drive con el ejecutable de GamerFisura -->
+                el proyecto
+                <a href="https://drive.google.com/drive/folders/1BfO54Sp5vGrEmCNtWq9YA8VCBxSlfhcQ?usp=sharing" target="_blank" rel="noopener noreferrer" class="enlace-drive">editable (.zip)</a> <!-- Enlace azul a la carpeta de Drive con el .zip editable de GamerFisura -->
+                y el
+                <a href="https://drive.google.com/drive/folders/1mHdZLvoRELmEK1kM-5AyHAGr4eHQH5jp?usp=drive_link" target="_blank" rel="noopener noreferrer" class="enlace-drive">diagrama / documentación de desarrollo</a>. <!-- Enlace azul a la carpeta de Drive con el diagrama de GamerFisura -->
+            </p> <!-- Cierra el párrafo descriptivo de GamerFisura -->
+        </article> <!-- Cierra la pestaña 3 -->
+
+    </main> <!-- Cierra el contenedor principal -->
+
+    <script src="js/script.js"></script> <!-- Carga y ejecuta el archivo JavaScript de la carpeta "js" al final del body -->
+</body> <!-- Cierra el cuerpo de la página -->
+</html> <!-- Cierra el documento HTML -->

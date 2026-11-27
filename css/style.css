@@ -1,0 +1,133 @@
+body { /* Regla CSS aplicada a todo el cuerpo visible de la página */
+    font-family: Arial, sans-serif; /* Define la tipografía principal: Arial, con respaldo en cualquier sans-serif */
+    margin: 0; /* Elimina el margen exterior predeterminado del navegador */
+    padding: 24px; /* Agrega 24 píxeles de espacio interno alrededor del contenido */
+    background: linear-gradient(135deg, #0b1f5e 0%, #162d7a 48%, #7a0c24 100%); /* Fondo azulgrana diagonal: arranca en azul oscuro, pasa por azul intermedio y termina en rojo grana */
+    background-attachment: fixed; /* Mantiene el degradado azulgrana fijo al hacer scroll por la página */
+    color: #f8fafc; /* Color de texto claro por defecto para que se lea bien sobre el fondo oscuro */
+    line-height: 1.6; /* Altura de línea de 1.6 veces el tamaño de fuente para facilitar la lectura */
+} /* Cierra la regla de body */
+
+#titulo-principal { /* Selecciona el título principal con id="titulo-principal" */
+    color: #60a5fa; /* Color azul claro inicial para que destaque con buen contraste sobre el fondo azulgrana */
+    text-align: center; /* Centra horizontalmente el título principal */
+    margin-bottom: 16px; /* Deja 16 píxeles de separación debajo del título */
+    cursor: pointer; /* Cambia el cursor a manito para indicar que reacciona al pasar el mouse */
+} /* Cierra la regla de #titulo-principal */
+
+#presentacion { /* Selecciona la sección con id="presentacion" */
+    max-width: 900px; /* Limita el ancho máximo a 900 píxeles para mejorar la lectura */
+    margin: 0 auto 28px auto; /* Centra el bloque horizontalmente y deja 28 píxeles abajo */
+    background-color: rgba(10, 20, 55, 0.72); /* Fondo azul oscuro semitransparente para dar contraste limpio a los párrafos de presentación */
+    padding: 18px 24px; /* 18px arriba/abajo y 24px a izquierda/derecha dentro de la caja */
+    border-radius: 8px; /* Redondea las esquinas con un radio de 8 píxeles */
+    border: 1px solid rgba(255, 255, 255, 0.14); /* Borde sutil semitransparente para separar el bloque del fondo */
+} /* Cierra la regla de #presentacion */
+
+.pestanas-nav { /* Selecciona la barra de navegación de pestañas */
+    display: flex; /* Activa Flexbox para distribuir los botones en fila */
+    justify-content: center; /* Centra los botones de pestaña horizontalmente */
+    gap: 10px; /* Pone 10 píxeles de separación entre cada botón */
+    max-width: 900px; /* Mismo ancho máximo de 900 píxeles */
+    margin: 0 auto 20px auto; /* Centra la barra y deja 20 píxeles de margen inferior */
+    flex-wrap: wrap; /* Permite que los botones pasen a otra línea si la pantalla es chica */
+} /* Cierra la regla de .pestanas-nav */
+
+.tab-btn { /* Selecciona cada botón de pestaña */
+    padding: 10px 18px; /* 10px de relleno vertical y 18px horizontal */
+    font-size: 15px; /* Tamaño de letra de 15 píxeles */
+    font-weight: bold; /* Texto en negrita */
+    border: 2px solid #991b1b; /* Borde rojo grana de 2 píxeles */
+    background-color: #ffffff; /* Fondo blanco cuando la pestaña no está activa */
+    color: #0b1f5e; /* Texto azul profundo para armonizar con los colores azulgrana */
+    border-radius: 6px; /* Esquinas redondeadas de 6 píxeles */
+    cursor: pointer; /* Muestra la manito al pasar el cursor encima */
+} /* Cierra la regla de .tab-btn */
+
+.tab-btn:hover, /* Al pasar el cursor por encima del botón... */
+.tab-btn.activa { /* ...o cuando la pestaña está seleccionada */
+    background-color: #991b1b; /* Cambia el fondo a rojo grana intenso */
+    color: #ffffff; /* Pone el texto en blanco para máximo contraste */
+} /* Cierra la regla combinada */
+
+.tab-contenido { /* Selecciona cada panel de proyecto */
+    display: none; /* Oculta todos los paneles por defecto */
+    max-width: 900px; /* Ancho máximo de 900 píxeles */
+    margin: 0 auto; /* Centra el panel horizontalmente */
+    background-color: #ffffff; /* Fondo blanco sólido para la tarjeta de contenido del juego */
+    color: #222222; /* Texto oscuro dentro de la tarjeta blanca para que se lea perfecto */
+    padding: 24px; /* Espacio interno de 24 píxeles en todos los lados */
+    border-radius: 8px; /* Esquinas redondeadas de 8 píxeles */
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); /* Sombra pronunciada para que la tarjeta destaque sobre el fondo azulgrana */
+} /* Cierra la regla de .tab-contenido */
+
+.tab-contenido.activa { /* Selecciona únicamente el panel que tiene ambas clases: tab-contenido y activa */
+    display: block; /* Muestra la pestaña seleccionada en pantalla */
+} /* Cierra la regla de .tab-contenido.activa */
+
+.subtitulo-proyecto { /* Selecciona el subtítulo de cada juego */
+    margin-top: 0; /* Quita el margen superior por defecto */
+    color: #0f172a; /* Color azul muy oscuro para el título del proyecto */
+} /* Cierra la regla de .subtitulo-proyecto */
+
+.media-proyecto { /* Selecciona el contenedor de imagen/juego y video */
+    display: grid; /* Organiza los elementos en cuadrícula */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Crea columnas flexibles de al menos 280px cada una */
+    gap: 20px; /* Separación de 20 píxeles entre las tarjetas */
+    align-items: start; /* Alinea las tarjetas arriba */
+    margin-bottom: 20px; /* Espacio de 20 píxeles antes del párrafo descriptivo */
+} /* Cierra la regla de .media-proyecto */
+
+.tarjeta-media { /* Selecciona cada tarjeta multimedia */
+    margin: 0; /* Elimina márgenes externos por defecto */
+} /* Cierra la regla de .tarjeta-media */
+
+.imagen-juego { /* Selecciona la imagen representativa <img> */
+    width: 100%; /* Ocupa el 100% del ancho de su columna */
+    height: 230px; /* Altura fija de 230 píxeles para mantener uniformidad */
+    object-fit: cover; /* Recorta y encuadra sin deformar la proporción de la imagen */
+    border-radius: 6px; /* Esquinas redondeadas de 6 píxeles */
+    display: block; /* Evita espacios extra en línea debajo de la imagen */
+    background-color: #e2e8f0; /* Color de respaldo gris claro si la imagen tarda en cargar o no existe */
+} /* Cierra la regla de .imagen-juego */
+
+figcaption, /* Pie de imagen... */
+.epigrafe-video { /* ...y epígrafe debajo del video o juego */
+    font-size: 13px; /* Tamaño de letra pequeño de 13 píxeles */
+    color: #555555; /* Gris medio sobre fondo blanco */
+    margin-top: 6px; /* Separación de 6 píxeles arriba */
+    text-align: center; /* Centra el texto debajo de cada elemento */
+} /* Cierra la regla de epígrafes */
+
+.video-contenedor { /* Caja contenedora del reproductor de Drive o Scratch */
+    position: relative; /* Permite posicionar el iframe adentro ocupando todo el contenedor */
+    width: 100%; /* 100% del ancho disponible */
+    padding-bottom: 56.25%; /* Mantiene relación panorámica 16:9 */
+    height: 0; /* La altura proviene de padding-bottom */
+    overflow: hidden; /* Recorta cualquier desborde */
+    border-radius: 6px; /* Esquinas redondeadas de 6 píxeles */
+    background-color: #000000; /* Fondo negro mientras carga el reproductor */
+} /* Cierra la regla de .video-contenedor */
+
+.video-contenedor iframe { /* Selecciona el iframe dentro de .video-contenedor */
+    position: absolute; /* Ubica el iframe dentro del contenedor 16:9 */
+    top: 0; /* Alineado al borde superior */
+    left: 0; /* Alineado al borde izquierdo */
+    width: 100%; /* 100% del ancho */
+    height: 100%; /* 100% del alto */
+    border: 0; /* Sin borde */
+} /* Cierra la regla de .video-contenedor iframe */
+
+.descripcion-proyecto { /* Selecciona el párrafo descriptivo de cada proyecto */
+    margin: 0; /* Sin márgenes extra */
+} /* Cierra la regla de .descripcion-proyecto */
+
+.enlace-drive { /* Selecciona las palabras clave en azul */
+    color: #0000ff; /* Color azul puro solicitado para los enlaces */
+    font-weight: bold; /* Negrita para destacar dentro del párrafo */
+    text-decoration: underline; /* Subrayado de enlace */
+} /* Cierra la regla de .enlace-drive */
+
+.enlace-drive:hover { /* Al pasar el cursor por encima del enlace azul */
+    color: #000099; /* Oscurece un poco el azul al hacer hover */
+} /* Cierra la regla de .enlace-drive:hover */
